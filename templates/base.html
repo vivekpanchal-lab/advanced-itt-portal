@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>{% block title %}Advanced ITT MCQ Practice Portal{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.home') }}">
+        <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+        <span>Advanced ITT MCQ Portal</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('main.home') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('notifications.icai_notifications') }}">ICAI Notifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('notifications.important_dates') }}">Exam Dates</a></li>
+          {% if current_user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('mcq.question_bank') }}">Question Bank</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('mock_test.hub') }}">Mock Tests</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('payment.subscription') }}">Subscription</a></li>
+          {% endif %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('main.about') }}">About</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button id="themeToggleBtn" type="button" class="btn btn-outline-secondary btn-sm" aria-label="Toggle light or dark mode"></button>
+          {% if current_user.is_authenticated %}
+            {% if current_user.is_admin %}
+              <a class="btn btn-warning btn-sm fw-semibold" href="{{ url_for('admin.dashboard') }}">Admin Panel</a>
+            {% else %}
+              <a class="btn btn-outline-primary btn-sm" href="{{ url_for('student.dashboard') }}">Dashboard</a>
+            {% endif %}
+            <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('student.profile') }}"><i class="bi bi-person-circle"></i></a>
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="d-inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+            </form>
+          {% else %}
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('auth.login') }}">Login</a>
+            <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Free Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <div class="fw-semibold">Developed &amp; Managed by Vivek Panchal</div>
+          <div class="small text-secondary">&copy; 2026 Vivek Panchal. All Rights Reserved.</div>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a class="text-decoration-none me-3" href="{{ url_for('main.about') }}">About</a>
+          <a class="text-decoration-none me-3" href="{{ url_for('main.privacy_policy') }}">Privacy Policy</a>
+          <a class="text-decoration-none me-3" href="{{ url_for('main.terms_and_conditions') }}">Terms &amp; Conditions</a>
+          <a class="text-decoration-none me-3" href="{{ url_for('main.contact') }}">Contact</a>
+          <a class="text-decoration-none text-secondary" href="{{ url_for('admin.admin_login') }}">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

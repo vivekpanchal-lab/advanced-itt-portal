@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}UPI QR Payment (&#8377;11) — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-academic p-4 text-center">
+      <h1 class="h4 fw-bold mb-2">UPI Payment — &#8377;{{ fixed_price }}</h1>
+      <p class="small text-secondary mb-3">
+        Scan this QR code using any supported UPI application and complete your payment of &#8377;{{ fixed_price }}.
+      </p>
+
+      <div class="qr-box my-2">
+        {% if qr_data_uri %}
+          <img src="{{ qr_data_uri }}" alt="Dynamic UPI QR Code for &#8377;{{ fixed_price }}" style="width: 240px; height: 240px;" />
+        {% else %}
+          <div class="p-4 text-dark small">
+            QR image library not installed. Use the UPI ID below or tap the UPI payment link:<br />
+            <a href="{{ order.upi_uri }}" class="btn btn-outline-primary btn-sm mt-2">Open UPI App</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="mt-3 small">
+        <div><strong>Order ID:</strong> <code>{{ order.order_id }}</code></div>
+        <div><strong>UPI ID:</strong> <code>{{ order.upi_id }}</code></div>
+        <div><strong>Fixed Amount:</strong> &#8377;{{ order.amount_inr }} INR (One-Time)</div>
+      </div>
+
+      <div class="mt-4">
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg w-100 fw-semibold">
+          <i class="bi bi-whatsapp me-2"></i>Confirm Payment on WhatsApp
+        </a>
+        <div class="small text-secondary mt-2">
+          Opens WhatsApp with your Order ID, name, and email prepopulated. Please attach your payment screenshot in WhatsApp for manual verification.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card-academic p-4">
+      <h2 class="h5 fw-bold mb-2">Submit Payment Proof for Verification</h2>
+      <p class="small text-secondary mb-3">
+        Uploading your screenshot here logs your payment request for administrator review. Full access is activated only after manual verification (payments are never auto-approved).
+      </p>
+      <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="mb-3">
+          <label class="form-label" for="utr_reference">UPI Transaction / UTR Reference Number (Optional)</label>
+          <input type="text" id="utr_reference" name="utr_reference" value="{{ order.utr_reference or '' }}" class="form-control" placeholder="e.g. 432198765432" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="screenshot">Payment Screenshot (PNG / JPG / WEBP, max 5 MB)</label>
+          <input type="file" id="screenshot" name="screenshot" accept=".png,.jpg,.jpeg,.webp" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Submit Payment Proof</button>
+      </form>
+      <div class="alert alert-info small mt-3 mb-0">
+        <strong>Security Notice:</strong> Your payment amount (&#8377;11) is locked on the server. Every approval is manually verified and audited by the administrator.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

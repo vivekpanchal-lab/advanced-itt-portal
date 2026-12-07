@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <h1 class="h3 fw-bold mb-0">Administrator Dashboard</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('admin.payments') }}" class="btn btn-primary btn-sm">Payment Approvals ({{ pending_payments }})</a>
+    <a href="{{ url_for('admin.users') }}" class="btn btn-outline-primary btn-sm">Users</a>
+    <a href="{{ url_for('admin.mcqs') }}" class="btn btn-outline-primary btn-sm">MCQs ({{ flagged_mcqs }} flagged)</a>
+    <a href="{{ url_for('admin.manage_notifications') }}" class="btn btn-outline-secondary btn-sm">ICAI Notices</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Total Students</div><div class="stat-value">{{ total_users }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Free Trial Users</div><div class="stat-value text-info">{{ trial_users }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Pending Payments</div><div class="stat-value text-warning">{{ pending_payments }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Approved Subscriptions</div><div class="stat-value text-success">{{ approved_subs }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Rejected Payments</div><div class="stat-value text-danger">{{ rejected_payments }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Total Revenue</div><div class="stat-value text-success">&#8377;{{ total_revenue }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">Total MCQs in DB</div><div class="stat-value text-primary">{{ total_mcqs }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3"><div class="small text-secondary">MCQs Needing Review</div><div class="stat-value text-warning">{{ flagged_mcqs }}</div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-academic p-4">
+      <h2 class="h5 fw-bold mb-3">Recent Payment Orders</h2>
+      {% if recent_orders %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle small mb-0">
+            <thead><tr><th>Order ID</th><th>Student</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+              {% for o in recent_orders %}
+                <tr>
+                  <td><code>{{ o.order_id }}</code></td>
+                  <td>{{ o.user.full_name }}<div class="text-secondary">{{ o.user.email }}</div></td>
+                  <td>&#8377;{{ o.amount_inr }}</td>
+                  <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+                  <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="small text-secondary mb-0">No payment orders yet.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-academic p-4">
+      <h2 class="h5 fw-bold mb-3">Recent Audit Logs</h2>
+      {% if recent_logs %}
+        <ul class="list-unstyled small mb-0">
+          {% for log in recent_logs %}
+            <li class="mb-2 pb-2 border-bottom">
+              <strong>{{ log.action }}</strong> · Order #{{ log.payment_order_id }} ({{ log.previous_status }} &rarr; {{ log.new_status }})
+              <div class="text-secondary">{{ log.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ log.note or '' }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="small text-secondary mb-0">No approval actions logged yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

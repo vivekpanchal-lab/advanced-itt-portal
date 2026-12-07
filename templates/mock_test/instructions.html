@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mock Test Instructions — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="card-academic p-4 p-lg-5 mx-auto" style="max-width: 720px;">
+  <h1 class="h4 fw-bold mb-3">Mock Examination Instructions</h1>
+  <div class="row g-2 mb-4 small">
+    <div class="col-sm-4"><div class="p-2 border rounded"><strong>Mode:</strong> {{ test_type|capitalize }}</div></div>
+    <div class="col-sm-4"><div class="p-2 border rounded"><strong>Questions:</strong> Up to {{ count }}</div></div>
+    <div class="col-sm-4"><div class="p-2 border rounded"><strong>Duration:</strong> {{ duration }} Minutes</div></div>
+  </div>
+  {% if chapter %}
+    <div class="alert alert-info small"><strong>Selected Chapter:</strong> {{ chapter }}</div>
+  {% endif %}
+  <ul class="small mb-4">
+    <li class="mb-2">All questions are drawn randomly from verified official ICAI Advanced ITT MCQs.</li>
+    <li class="mb-2">Every response is automatically saved to the server so accidental browser refreshes do not erase your work.</li>
+    <li class="mb-2">Use the Question Palette to jump between questions, mark items for review, or clear a response.</li>
+    <li class="mb-2">The exam auto-submits immediately when the countdown timer reaches <code>00:00</code>.</li>
+  </ul>
+
+  {% if current_user.has_full_access %}
+    <form method="POST" action="{{ url_for('mock_test.start') }}" class="d-flex gap-2">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input type="hidden" name="test_type" value="{{ test_type }}" />
+      <input type="hidden" name="chapter" value="{{ chapter }}" />
+      <input type="hidden" name="count" value="{{ count }}" />
+      <input type="hidden" name="duration" value="{{ duration }}" />
+      <button type="submit" class="btn btn-primary">Begin Mock Examination</button>
+      <a href="{{ url_for('mock_test.hub') }}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  {% else %}
+    <div class="alert alert-warning mb-3 small">
+      Mock Examinations require an approved <strong>&#8377;11 one-time lifetime subscription</strong>.
+    </div>
+    <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary">Unlock Lifetime Access for &#8377;11</a>
+  {% endif %}
+</div>
+{% endblock %}

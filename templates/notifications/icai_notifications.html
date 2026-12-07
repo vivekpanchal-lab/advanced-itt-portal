@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Live ICAI Notifications — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Official ICAI Notifications</h1>
+    <p class="small text-secondary mb-0">
+      Retrieved directly from official ICAI portals.
+      {% if last_success %}Last updated: {{ last_success.fetched_at.strftime('%Y-%m-%d %H:%M UTC') }}{% endif %}
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('notifications.icai_notifications', filter='' if only_adv_itt else 'adv_itt') }}" class="btn btn-outline-primary btn-sm">
+      {% if only_adv_itt %}Show All ICAI Notices{% else %}Filter: Advanced ITT Only{% endif %}
+    </a>
+    <form method="POST" action="{{ url_for('notifications.refresh_icai_notifications') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise me-1"></i>Refresh Now</button>
+    </form>
+  </div>
+</div>
+
+<div class="card-academic p-4 mb-4">
+  {% if notifications %}
+    <div class="list-group list-group-flush">
+      {% for n in notifications %}
+        <div class="list-group-item px-0">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <a href="{{ n.source_url }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none">{{ n.title }}</a>
+              <div class="small text-secondary mt-1">
+                <span class="badge bg-primary-subtle text-primary me-1">{{ n.category }}</span>
+                {% if n.published_date %}Published: {{ n.published_date }} · {% endif %}
+                Verified: {{ n.fetched_at.strftime('%Y-%m-%d %H:%M UTC') }}
+              </div>
+            </div>
+            <a href="{{ n.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm flex-shrink-0">Official Link</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">
+      <strong>No live ICAI announcements cached yet.</strong> Click <strong>Refresh Now</strong> to fetch official announcements from ICAI, or visit the official ICAI portals directly below.
+    </div>
+  {% endif %}
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h6 fw-bold mb-2">Official ICAI Sources</h2>
+  <ul class="small mb-0">
+    {% for s in official_sources %}
+      <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}</a> (<code>{{ s.url }}</code>)</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

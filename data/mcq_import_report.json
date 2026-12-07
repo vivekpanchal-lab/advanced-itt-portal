@@ -1,0 +1,677 @@
+{
+  "total_mcqs_module_1": 228,
+  "total_mcqs_module_2": 364,
+  "total_mcqs_identified": 592,
+  "total_mcqs_imported": 592,
+  "total_with_verified_answers": 574,
+  "total_flagged_for_manual_review": 18,
+  "total_duplicates_identified": 2,
+  "extraction_completeness_percentage": 100.0,
+  "chapter_wise_counts": {
+    "Module 1 | Unit 1: Forensic Accounting and Fraud Detection | Chapter 1: Investigation": 5,
+    "Module 1 | Unit 1: Forensic Accounting and Fraud Detection | Chapter 2: Law Related to Fraud and FAIS": 5,
+    "Module 1 | Unit 1: Forensic Accounting and Fraud Detection | Chapter 3: Financial Transactions and Fraud Schemes": 3,
+    "Module 1 | Unit 1: Forensic Accounting and Fraud Detection | Chapter 4: Forensic Accounting - Data Sources from Different Websites": 2,
+    "Module 1 | Unit 1: Forensic Accounting and Fraud Detection | Chapter 5: Fraud Prevention and Deterrence": 3,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 1: Introduction to Cybercrime": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 2: Recent Trends in Cybercrime, Cyber Frauds in Financial Sectors": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 3: Modus Operandi in Cyber Crimes": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 4: Importance of Digital Forensics & Ethical Hacking": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 5: Digital Forensic Process": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 6: Information Technology Crimes and Its Legal Consequences": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 7: Digital Forensics Tools and Usage of OSINT Tools": 15,
+    "Module 1 | Unit 2: Basics of Digital Forensic and Cyber Security | Chapter 8: Digital Forensics in Auditing & Forensic Accounting": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 1: Explore Core Capabilities of MS Dynamics 365 Finance & Operations": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 2: Reporting and Integration Capabilities in Finance & Operations": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 3: Fundamentals of Microsoft Dynamics 365 Finance": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 4: General Ledger in Dynamics 365 Finance": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 5: Accounts Payable and Accounts Receivable in Dynamics 365 Finance": 15,
+    "Module 1 | Unit 5: Microsoft (MS) Dynamics | Chapter 6: Expense Management, Fixed Asset Management, and Budgeting": 15,
+    "Module 2 | Unit 1: MS Power BI | Chapter 1: Introduction to Power BI": 30,
+    "Module 2 | Unit 1: MS Power BI | Chapter 2: Connecting to Data Sources with Power BI Desktop": 15,
+    "Module 2 | Unit 1: MS Power BI | Chapter 3: Querying and Shaping the Data": 40,
+    "Module 2 | Unit 1: MS Power BI | Chapter 4: Data Visualizations and Data Extraction": 30,
+    "Module 2 | Unit 1: MS Power BI | Chapter 5: Creating Reports and Output Options": 150,
+    "Module 2 | Unit 2: Python | Chapter 1: Python for Data Science": 5,
+    "Module 2 | Unit 2: Python | Chapter 2: Data Analysis for Python": 5,
+    "Module 2 | Unit 2: Python | Chapter 4: Data Visualization with Python": 5,
+    "Module 2 | Unit 3: KNIME | Chapter 1: About KNIME Analytics Platform": 15,
+    "Module 2 | Unit 3: KNIME | Chapter 2: Visual KNIME Workflows": 12,
+    "Module 2 | Unit 3: KNIME | Chapter 3: Data Access": 12,
+    "Module 2 | Unit 3: KNIME | Chapter 4: Big Data": 15,
+    "Module 2 | Unit 3: KNIME | Chapter 5: Transformation, Analysis & Data Mining": 15,
+    "Module 2 | Unit 3: KNIME | Chapter 6: Visualization and Deployment": 15
+  },
+  "block_audit": [
+    {
+      "module": "Module 1",
+      "unit": "Unit 1: Forensic Accounting and Fraud Detection",
+      "chapter": "Chapter 1: Investigation",
+      "topic": "Investigation & Theories",
+      "pdf_pages": "21-22",
+      "questions_extracted": 5,
+      "answers_found": 0,
+      "flagged_for_review": 5
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 1: Forensic Accounting and Fraud Detection",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "topic": "Fraud Laws & FAIS",
+      "pdf_pages": "38-38",
+      "questions_extracted": 5,
+      "answers_found": 0,
+      "flagged_for_review": 5
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 1: Forensic Accounting and Fraud Detection",
+      "chapter": "Chapter 3: Financial Transactions and Fraud Schemes",
+      "topic": "Financial Transactions & Fraud Schemes",
+      "pdf_pages": "46-46",
+      "questions_extracted": 3,
+      "answers_found": 0,
+      "flagged_for_review": 3
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 1: Forensic Accounting and Fraud Detection",
+      "chapter": "Chapter 4: Forensic Accounting - Data Sources from Different Websites",
+      "topic": "Forensic Data Sources",
+      "pdf_pages": "59-59",
+      "questions_extracted": 2,
+      "answers_found": 0,
+      "flagged_for_review": 2
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 1: Forensic Accounting and Fraud Detection",
+      "chapter": "Chapter 5: Fraud Prevention and Deterrence",
+      "topic": "Fraud Prevention & Deterrence",
+      "pdf_pages": "64-64",
+      "questions_extracted": 3,
+      "answers_found": 0,
+      "flagged_for_review": 3
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 1: Introduction to Cybercrime",
+      "topic": "Introduction to Cybercrime",
+      "pdf_pages": "181-183",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 2: Recent Trends in Cybercrime, Cyber Frauds in Financial Sectors",
+      "topic": "Cyber Frauds in Financial Sectors",
+      "pdf_pages": "185-187",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 3: Modus Operandi in Cyber Crimes",
+      "topic": "Modus Operandi in Cyber Crimes",
+      "pdf_pages": "189-191",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 4: Importance of Digital Forensics & Ethical Hacking",
+      "topic": "Digital Forensics & Ethical Hacking",
+      "pdf_pages": "193-195",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 5: Digital Forensic Process",
+      "topic": "Digital Forensic Process",
+      "pdf_pages": "197-199",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 6: Information Technology Crimes and Its Legal Consequences",
+      "topic": "IT Crimes & Legal Consequences",
+      "pdf_pages": "201-203",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 7: Digital Forensics Tools and Usage of OSINT Tools",
+      "topic": "Digital Forensics & OSINT Tools",
+      "pdf_pages": "205-207",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 2: Basics of Digital Forensic and Cyber Security",
+      "chapter": "Chapter 8: Digital Forensics in Auditing & Forensic Accounting",
+      "topic": "Digital Forensics in Auditing",
+      "pdf_pages": "209-211",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 1: Explore Core Capabilities of MS Dynamics 365 Finance & Operations",
+      "topic": "Core Capabilities of Dynamics 365 F&O",
+      "pdf_pages": "311-313",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 2: Reporting and Integration Capabilities in Finance & Operations",
+      "topic": "Reporting & Integration in Dynamics 365",
+      "pdf_pages": "340-342",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 3: Fundamentals of Microsoft Dynamics 365 Finance",
+      "topic": "Fundamentals of Dynamics 365 Finance",
+      "pdf_pages": "361-363",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 4: General Ledger in Dynamics 365 Finance",
+      "topic": "General Ledger in Dynamics 365",
+      "pdf_pages": "379-381",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 5: Accounts Payable and Accounts Receivable in Dynamics 365 Finance",
+      "topic": "AP & AR in Dynamics 365 Finance",
+      "pdf_pages": "398-400",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 1",
+      "unit": "Unit 5: Microsoft (MS) Dynamics",
+      "chapter": "Chapter 6: Expense Management, Fixed Asset Management, and Budgeting",
+      "topic": "Expense, Fixed Assets & Budgeting",
+      "pdf_pages": "417-420",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 1: Introduction to Power BI",
+      "topic": "1.1 Capabilities of Microsoft Power BI",
+      "pdf_pages": "22-24",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 1: Introduction to Power BI",
+      "topic": "1.2 Get Started Building with Power BI",
+      "pdf_pages": "37-39",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 2: Connecting to Data Sources with Power BI Desktop",
+      "topic": "2.1 Get Data with Power BI Desktop",
+      "pdf_pages": "58-61",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 3: Querying and Shaping the Data",
+      "topic": "3.1 Get Data in Power BI",
+      "pdf_pages": "98-102",
+      "questions_extracted": 20,
+      "answers_found": 20,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 3: Querying and Shaping the Data",
+      "topic": "3.2 Clean, Transform, and Load Data in Power BI",
+      "pdf_pages": "130-134",
+      "questions_extracted": 20,
+      "answers_found": 20,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 4: Data Visualizations and Data Extraction",
+      "topic": "4.1 Use Visuals in Power BI",
+      "pdf_pages": "154-157",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 4: Data Visualizations and Data Extraction",
+      "topic": "4.2 Advanced Data Visualization Concepts",
+      "pdf_pages": "167-169",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.1 Create and Share Your First Power BI Report",
+      "pdf_pages": "185-187",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.2 Combine Files (Binaries) in Power BI Desktop",
+      "pdf_pages": "195-197",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.3 Grouping and Aggregation",
+      "pdf_pages": "210-212",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.4 Parameters and Custom Functions",
+      "pdf_pages": "230-232",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.5 Error Handling",
+      "pdf_pages": "243-245",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.6 Data Profiling",
+      "pdf_pages": "253-256",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.7 Power Query Formula Language (M)",
+      "pdf_pages": "270-272",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.8 Table and List Functions",
+      "pdf_pages": "279-281",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.9 Clean and Transform Data with Power Query Editor",
+      "pdf_pages": "293-296",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 1: MS Power BI",
+      "chapter": "Chapter 5: Creating Reports and Output Options",
+      "topic": "5.10 Output Options in Power BI",
+      "pdf_pages": "301-303",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 2: Python",
+      "chapter": "Chapter 1: Python for Data Science",
+      "topic": "Python for Data Science",
+      "pdf_pages": "325-325",
+      "questions_extracted": 5,
+      "answers_found": 5,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 2: Python",
+      "chapter": "Chapter 2: Data Analysis for Python",
+      "topic": "Data Analysis for Python (NumPy, Pandas, EDA)",
+      "pdf_pages": "346-347",
+      "questions_extracted": 5,
+      "answers_found": 5,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 2: Python",
+      "chapter": "Chapter 4: Data Visualization with Python",
+      "topic": "Data Visualization with Python (Matplotlib/Seaborn)",
+      "pdf_pages": "370-371",
+      "questions_extracted": 5,
+      "answers_found": 5,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 1: About KNIME Analytics Platform",
+      "topic": "About KNIME Analytics Platform",
+      "pdf_pages": "380-382",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 2: Visual KNIME Workflows",
+      "topic": "Visual KNIME Workflows",
+      "pdf_pages": "388-389",
+      "questions_extracted": 12,
+      "answers_found": 12,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 3: Data Access",
+      "topic": "Data Access in KNIME",
+      "pdf_pages": "400-402",
+      "questions_extracted": 12,
+      "answers_found": 12,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 4: Big Data",
+      "topic": "Big Data in KNIME",
+      "pdf_pages": "411-413",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 5: Transformation, Analysis & Data Mining",
+      "topic": "Transformation, Analysis & Data Mining",
+      "pdf_pages": "419-421",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    },
+    {
+      "module": "Module 2",
+      "unit": "Unit 3: KNIME",
+      "chapter": "Chapter 6: Visualization and Deployment",
+      "topic": "Visualization and Deployment in KNIME",
+      "pdf_pages": "429-431",
+      "questions_extracted": 15,
+      "answers_found": 15,
+      "flagged_for_review": 0
+    }
+  ],
+  "flagged_questions": [
+    {
+      "id": 1,
+      "module": "Module 1",
+      "chapter": "Chapter 1: Investigation",
+      "pdf_page": 21,
+      "book_page": 13,
+      "question_text": "For ascertaining the ownership and value of vehicles owned",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 2,
+      "module": "Module 1",
+      "chapter": "Chapter 1: Investigation",
+      "pdf_page": 21,
+      "book_page": 13,
+      "question_text": "The credibility of a person is well ascertained from the (Choose the Most appropriate answer)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 3,
+      "module": "Module 1",
+      "chapter": "Chapter 1: Investigation",
+      "pdf_page": 22,
+      "book_page": 14,
+      "question_text": "Living Expenses of a person include\n1. Payment for Utilities\n2. Payment for Repair of House\n3. Investment in Shares\n4. Donations, Charity",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 4,
+      "module": "Module 1",
+      "chapter": "Chapter 1: Investigation",
+      "pdf_page": 22,
+      "book_page": 14,
+      "question_text": "In Expenditure theory, the excess of Cash uses over Cash sources reflects",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 5,
+      "module": "Module 1",
+      "chapter": "Chapter 1: Investigation",
+      "pdf_page": 22,
+      "book_page": 14,
+      "question_text": "Background of the person is deeply analysed in which of the following methods of investigation (Choose the most appropriate one)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 6,
+      "module": "Module 1",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "pdf_page": 38,
+      "book_page": 30,
+      "question_text": "As per Section______ of the Insurance Act, 1938 IRDAI can direct investigation into the affairs of an insurer",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 7,
+      "module": "Module 1",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "pdf_page": 38,
+      "book_page": 30,
+      "question_text": "Section 69C of the Income Tax Act,1961 Covers",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 8,
+      "module": "Module 1",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "pdf_page": 38,
+      "book_page": 30,
+      "question_text": "FAIS 140 Deals with",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 9,
+      "module": "Module 1",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "pdf_page": 38,
+      "book_page": 30,
+      "question_text": "Extent of Supervision as per FAIS 350 Depends on (Choose the most appropriate answer)\n1. Nature of Company and its size\n2. Nature of assigned work\n3. Knowledge, skill of each team member\n4. Nature, size of data",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 10,
+      "module": "Module 1",
+      "chapter": "Chapter 2: Law Related to Fraud and FAIS",
+      "pdf_page": 38,
+      "book_page": 30,
+      "question_text": "As laid down in FAIS 360 when the Testification happens before a competent authority (Choose the most appropriate answer)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 11,
+      "module": "Module 1",
+      "chapter": "Chapter 3: Financial Transactions and Fraud Schemes",
+      "pdf_page": 46,
+      "book_page": 38,
+      "question_text": "The Fraud Scheme where the money collected from the new investors are used for paying the old investors is (Choose the Most Appropriate Answer)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 12,
+      "module": "Module 1",
+      "chapter": "Chapter 3: Financial Transactions and Fraud Schemes",
+      "pdf_page": 46,
+      "book_page": 38,
+      "question_text": "A Fraud Scheme wherein Investors at each stage, charge a fee called initiation fee, which is paid by next layer of investors-a portion of the same is paid to the ones at the top layer and a portion is given to them is known as",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 13,
+      "module": "Module 1",
+      "chapter": "Chapter 3: Financial Transactions and Fraud Schemes",
+      "pdf_page": 46,
+      "book_page": 38,
+      "question_text": "Commonly used Forensic Accounting Softwares include all except",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 14,
+      "module": "Module 1",
+      "chapter": "Chapter 4: Forensic Accounting - Data Sources from Different Websites",
+      "pdf_page": 59,
+      "book_page": 51,
+      "question_text": "To get the Company Master Information from the MCA portal (Choose the most appropriate answer)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 15,
+      "module": "Module 1",
+      "chapter": "Chapter 4: Forensic Accounting - Data Sources from Different Websites",
+      "pdf_page": 59,
+      "book_page": 51,
+      "question_text": "To access details of a registered person under GST in GST Portal, (Choose the Most Appropriate Answer)",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 16,
+      "module": "Module 1",
+      "chapter": "Chapter 5: Fraud Prevention and Deterrence",
+      "pdf_page": 64,
+      "book_page": 56,
+      "question_text": "The Additional factor included in Fraud Diamond apart from the ones which are there in Fraud Triangle is",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 17,
+      "module": "Module 1",
+      "chapter": "Chapter 5: Fraud Prevention and Deterrence",
+      "pdf_page": 64,
+      "book_page": 56,
+      "question_text": "Seggregation of Duties would prevent which one of the dimensions within fraud diamond to happen",
+      "review_note": "No printed answer key in source ICAI module"
+    },
+    {
+      "id": 18,
+      "module": "Module 1",
+      "chapter": "Chapter 5: Fraud Prevention and Deterrence",
+      "pdf_page": 64,
+      "book_page": 56,
+      "question_text": "Rationalisation in Fraud Triangle refers to",
+      "review_note": "No printed answer key in source ICAI module"
+    }
+  ],
+  "duplicate_questions": [
+    {
+      "duplicate_id": 256,
+      "original_id": 249,
+      "question_text": "What is the primary purpose of a Power BI report?",
+      "original_source": "Module 2 | Chapter 1: Introduction to Power BI (PDF p.37)",
+      "duplicate_source": "Module 2 | Chapter 1: Introduction to Power BI (PDF p.38)"
+    },
+    {
+      "duplicate_id": 344,
+      "original_id": 259,
+      "question_text": "What is Power BI Desktop primarily used for?",
+      "original_source": "Module 2 | Chapter 2: Connecting to Data Sources with Power BI Desktop (PDF p.58)",
+      "duplicate_source": "Module 2 | Chapter 5: Creating Reports and Output Options (PDF p.185)"
+    }
+  ]
+}

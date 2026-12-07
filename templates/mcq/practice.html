@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}MCQ Practice — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 fw-bold mb-0">
+      {% if chapter_filter %}{{ chapter_filter }}{% elif topic_filter %}{{ topic_filter }}{% else %}MCQ Practice ({{ mode|capitalize }}){% endif %}
+    </h1>
+    <div id="qMeta" class="small text-secondary"></div>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span id="sessionScore" class="badge bg-primary fs-6">Score: 0/0</span>
+    {% if not current_user.has_full_access %}
+      <span id="trialRemainingBadge" class="badge bg-warning text-dark fs-6">{{ current_user.trial_remaining }} trial attempts left</span>
+    {% endif %}
+    <a href="{{ url_for('mcq.question_bank') }}" class="btn btn-outline-secondary btn-sm">Back to Bank</a>
+  </div>
+</div>
+
+<div id="trialUpgradeBanner" class="card-academic border-warning p-4 mb-4 {% if not trial_locked %}d-none{% endif %}">
+  <h2 class="h5 fw-bold text-primary mb-2">Unlock Unlimited ICAI Advanced ITT Practice</h2>
+  <p class="mb-3">{{ trial_exhausted_message }}</p>
+  <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary fw-semibold">Unlock Lifetime Access for &#8377;11</a>
+</div>
+
+{% if not trial_locked and questions_payload %}
+  <div id="practiceApp"
+       data-questions='{{ questions_payload|tojson }}'
+       data-mode="{{ mode }}"
+       data-subscription-url="{{ url_for('payment.subscription') }}">
+    <div id="practiceCard" class="card-academic p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span id="qProgress" class="badge bg-secondary"></span>
+        <button id="btnBookmark" type="button" class="btn btn-outline-secondary btn-sm"></button>
+      </div>
+      <div id="qText" class="fs-5 fw-semibold mb-4" style="white-space: pre-line;"></div>
+      <div id="qOptions" class="mb-3"></div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+        <button id="btnPrevQ" type="button" class="btn btn-outline-secondary">Previous</button>
+        <div class="d-flex gap-2">
+          <button id="btnSubmitAns" type="button" class="btn btn-primary" disabled>Submit Answer</button>
+          <button id="btnNextQ" type="button" class="btn btn-outline-primary">Next Question</button>
+        </div>
+      </div>
+      <div id="qFeedback" class="d-none"></div>
+    </div>
+
+    <div id="practiceSummaryBox" class="card-academic p-4 text-center d-none">
+      <h2 class="h4 fw-bold mb-3">Practice Session Complete</h2>
+      <div class="row g-3 justify-content-center mb-4">
+        <div class="col-6 col-md-2"><div class="p-3 border rounded"><div class="small text-secondary">Attempted</div><div id="sumAttempted" class="fs-4 fw-bold">0</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-3 border rounded"><div class="small text-secondary">Correct</div><div id="sumCorrect" class="fs-4 fw-bold text-success">0</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-3 border rounded"><div class="small text-secondary">Incorrect</div><div id="sumWrong" class="fs-4 fw-bold text-danger">0</div></div></div>
+        <div class="col-6 col-md-2"><div class="p-3 border rounded"><div class="small text-secondary">Accuracy</div><div id="sumAccuracy" class="fs-4 fw-bold text-primary">0%</div></div></div>
+      </div>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="{{ url_for('mcq.question_bank') }}" class="btn btn-primary">Back to Question Bank</a>
+        <a href="{{ url_for('student.dashboard') }}" class="btn btn-outline-secondary">Dashboard</a>
+      </div>
+    </div>
+  </div>
+{% elif not trial_locked %}
+  <div class="card-academic p-5 text-center">
+    <h2 class="h5 fw-bold">No matching questions in this filter</h2>
+    <p class="small text-secondary">Try another practice mode or select a chapter from the question bank.</p>
+    <a href="{{ url_for('mcq.question_bank') }}" class="btn btn-primary btn-sm">Open Question Bank</a>
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

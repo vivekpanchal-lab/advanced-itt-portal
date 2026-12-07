@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Mock Examinations — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">ICAI Advanced ITT Mock Examinations</h1>
+    <p class="small text-secondary mb-0">Timed exam simulations drawn from {{ total_verified }} verified official ICAI MCQs with live answer persistence and chapter-wise analytics.</p>
+  </div>
+  {% if not current_user.has_full_access %}
+    <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning fw-semibold">Unlock Mock Tests for &#8377;11</a>
+  {% endif %}
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card-academic p-4 h-100 d-flex flex-column">
+      <h2 class="h5 fw-bold">Full-Length Mock Test</h2>
+      <p class="small text-secondary flex-grow-1">50 randomized MCQs spanning Module 1 and Module 2 · 60 minutes countdown timer.</p>
+      <a href="{{ url_for('mock_test.instructions', type='full', count=50, duration=60) }}" class="btn btn-primary w-100">View Instructions &amp; Start</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-academic p-4 h-100 d-flex flex-column">
+      <h2 class="h5 fw-bold">Custom Mock Test</h2>
+      <form method="GET" action="{{ url_for('mock_test.instructions') }}" class="flex-grow-1 d-flex flex-column">
+        <input type="hidden" name="type" value="custom" />
+        <div class="mb-2">
+          <label class="form-label small mb-1" for="customCount">Number of Questions</label>
+          <input type="number" id="customCount" name="count" value="25" min="5" max="150" class="form-control form-control-sm" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label small mb-1" for="customDur">Duration (Minutes)</label>
+          <input type="number" id="customDur" name="duration" value="30" min="5" max="180" class="form-control form-control-sm" />
+        </div>
+        <button type="submit" class="btn btn-outline-primary w-100 mt-auto">Configure &amp; Start</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-academic p-4 h-100 d-flex flex-column">
+      <h2 class="h5 fw-bold">Chapter-Specific Mock</h2>
+      <form method="GET" action="{{ url_for('mock_test.instructions') }}" class="flex-grow-1 d-flex flex-column">
+        <input type="hidden" name="type" value="chapter" />
+        <input type="hidden" name="count" value="15" />
+        <input type="hidden" name="duration" value="20" />
+        <div class="mb-3">
+          <label class="form-label small mb-1" for="chapterSelect">Select Chapter</label>
+          <select id="chapterSelect" name="chapter" class="form-select form-select-sm" required>
+            {% for ch in chapters %}
+              <option value="{{ ch.chapter }}">{{ ch.module }} — {{ ch.chapter }} ({{ ch.total }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-outline-primary w-100 mt-auto">Start Chapter Mock</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h5 fw-bold mb-3">Your Mock Test History</h2>
+  {% if past_tests %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle small mb-0">
+        <thead><tr><th>Test</th><th>Score</th><th>Accuracy</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+          {% for t in past_tests %}
+            <tr>
+              <td class="fw-medium">{{ t.title }}</td>
+              <td>{{ t.score }}/{{ t.total_questions }}</td>
+              <td>{{ t.accuracy_pct }}%</td>
+              <td><span class="badge bg-secondary">{{ t.status }}</span></td>
+              <td>{{ t.started_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td class="text-end">
+                {% if t.status == 'IN_PROGRESS' %}
+                  <a href="{{ url_for('mock_test.exam', test_id=t.id) }}" class="btn btn-primary btn-sm">Resume</a>
+                {% else %}
+                  <a href="{{ url_for('mock_test.result', test_id=t.id) }}" class="btn btn-outline-secondary btn-sm">Scorecard</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="small text-secondary mb-0">You have not taken any mock tests yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

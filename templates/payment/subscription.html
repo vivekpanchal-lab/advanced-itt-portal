@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Subscription — &#8377;11 Lifetime Access{% endblock %}
+{% block content %}
+<div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <div class="card-academic p-4 p-lg-5">
+      <span class="badge bg-warning text-dark mb-2">One-Time Payment · No Renewals</span>
+      <h1 class="h3 fw-bold mb-2">Unlock Complete ICAI Advanced ITT Access</h1>
+      <div class="display-4 fw-bold text-primary my-3">&#8377;{{ fixed_price }} <span class="fs-6 fw-normal text-secondary">one-time lifetime</span></div>
+      <ul class="list-unstyled mb-4">
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>All <strong>{{ total_mcqs }}</strong> official ICAI MCQs (Module 1 &amp; Module 2)</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>All 8 practice modes + chapter &amp; topic filters</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited timed full-length, custom &amp; chapter Mock Tests</li>
+        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Zero recurring charges, zero hidden fees</li>
+      </ul>
+      {% if current_user.has_full_access %}
+        <div class="alert alert-success mb-0"><strong>Active!</strong> You already have full lifetime access.</div>
+      {% else %}
+        <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary btn-lg w-100 fw-semibold">Proceed to UPI QR Payment (&#8377;{{ fixed_price }})</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-academic p-4">
+      <h2 class="h5 fw-bold mb-3">How Verification Works</h2>
+      <ol class="small mb-4">
+        <li class="mb-2">Click <strong>Proceed to UPI QR Payment</strong> to generate your unique Order ID and dynamic &#8377;11 UPI QR code.</li>
+        <li class="mb-2">Scan the QR code with any UPI app (GPay, PhonePe, Paytm, BHIM) and pay exactly <strong>&#8377;11</strong>.</li>
+        <li class="mb-2">Upload your payment screenshot and click <strong>Confirm Payment on WhatsApp</strong> to send your screenshot for manual verification.</li>
+        <li class="mb-2">Once approved by the administrator, all {{ total_mcqs }} MCQs and Mock Tests unlock immediately.</li>
+      </ol>
+      <div class="small text-secondary mb-3"><strong>Current Status:</strong> <span class="badge bg-primary">{{ current_user.subscription_status }}</span></div>
+      {% if orders %}
+        <h3 class="h6 fw-bold">Your Orders</h3>
+        <div class="table-responsive">
+          <table class="table table-sm small mb-0">
+            <thead><tr><th>Order ID</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for o in orders %}
+                <tr>
+                  <td><a href="{{ url_for('payment.confirmation', order_id=o.order_id) }}">{{ o.order_id }}</a></td>
+                  <td>&#8377;{{ o.amount_inr }}</td>
+                  <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}MCQ Management — Admin{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h3 fw-bold mb-0">MCQ Question Bank Management</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('admin.mcqs', filter='all') }}" class="btn btn-sm btn-{{ 'primary' if filt=='all' else 'outline-secondary' }}">All</a>
+    <a href="{{ url_for('admin.mcqs', filter='flagged') }}" class="btn btn-sm btn-{{ 'warning' if filt=='flagged' else 'outline-warning' }}">Needs Manual Review</a>
+    <a href="{{ url_for('admin.mcqs', filter='duplicates') }}" class="btn btn-sm btn-{{ 'info' if filt=='duplicates' else 'outline-info' }}">Duplicates</a>
+  </div>
+</div>
+
+{% if import_report %}
+  <div class="alert alert-light border small d-flex flex-wrap gap-3 mb-4">
+    <span><strong>Mod 1:</strong> {{ import_report.total_mcqs_module_1 }}</span>
+    <span><strong>Mod 2:</strong> {{ import_report.total_mcqs_module_2 }}</span>
+    <span><strong>Total Imported:</strong> {{ import_report.total_mcqs_imported }}</span>
+    <span><strong>Verified Keys:</strong> {{ import_report.total_with_verified_answers }}</span>
+    <span><strong>Flagged:</strong> {{ import_report.total_flagged_for_manual_review }}</span>
+    <span><strong>Duplicates:</strong> {{ import_report.total_duplicates_identified }}</span>
+    <span><strong>Completeness:</strong> {{ import_report.extraction_completeness_percentage }}%</span>
+  </div>
+{% endif %}
+
+<div class="card-academic p-4 mb-4">
+  <h2 class="h6 fw-bold mb-3">Add New MCQ</h2>
+  <form method="POST" class="row g-2 small">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input type="hidden" name="action" value="add" />
+    <div class="col-md-3"><input type="text" name="module" class="form-control form-control-sm" placeholder="Module 1 / Module 2" required /></div>
+    <div class="col-md-3"><input type="text" name="unit" class="form-control form-control-sm" placeholder="Unit" required /></div>
+    <div class="col-md-3"><input type="text" name="chapter" class="form-control form-control-sm" placeholder="Chapter" required /></div>
+    <div class="col-md-3"><input type="text" name="topic" class="form-control form-control-sm" placeholder="Topic" required /></div>
+    <div class="col-12"><textarea name="question_text" rows="2" class="form-control form-control-sm" placeholder="Question text" required></textarea></div>
+    <div class="col-md-6"><input type="text" name="option_a" class="form-control form-control-sm" placeholder="Option A" required /></div>
+    <div class="col-md-6"><input type="text" name="option_b" class="form-control form-control-sm" placeholder="Option B" required /></div>
+    <div class="col-md-6"><input type="text" name="option_c" class="form-control form-control-sm" placeholder="Option C" /></div>
+    <div class="col-md-6"><input type="text" name="option_d" class="form-control form-control-sm" placeholder="Option D" /></div>
+    <div class="col-md-3">
+      <select name="correct_option" class="form-select form-select-sm">
+        <option value="">Unverified (Manual Review)</option>
+        <option value="A">Correct: A</option>
+        <option value="B">Correct: B</option>
+        <option value="C">Correct: C</option>
+        <option value="D">Correct: D</option>
+      </select>
+    </div>
+    <div class="col-md-7"><input type="text" name="explanation" class="form-control form-control-sm" placeholder="Explanation (optional)" /></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary btn-sm w-100">Add MCQ</button></div>
+  </form>
+</div>
+
+<div class="card-academic p-4">
+  <form method="GET" class="d-flex gap-2 mb-3">
+    <input type="hidden" name="filter" value="{{ filt }}" />
+    <select name="chapter" class="form-select form-select-sm" style="max-width: 420px;">
+      <option value="">All Chapters</option>
+      {% for ch in chapters %}
+        <option value="{{ ch }}" {% if ch == chapter_filter %}selected{% endif %}>{{ ch }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-outline-primary btn-sm">Filter</button>
+  </form>
+
+  {% for q in mcqs %}
+    <div class="border rounded p-3 mb-3 small">
+      <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+        <div>
+          <span class="badge bg-secondary">#{{ q.id }}</span>
+          <span class="badge bg-primary-subtle text-primary">{{ q.module }}</span>
+          <span class="text-secondary">{{ q.chapter }} (PDF p.{{ q.pdf_page or '-' }})</span>
+          {% if q.needs_manual_review %}<span class="badge bg-warning text-dark">Manual Review</span>{% endif %}
+          {% if q.is_duplicate %}<span class="badge bg-info text-dark">Duplicate of #{{ q.duplicate_of_id }}</span>{% endif %}
+        </div>
+        <form method="POST" onsubmit="return confirm('Delete MCQ #{{ q.id }}?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <input type="hidden" name="action" value="delete" />
+          <input type="hidden" name="mcq_id" value="{{ q.id }}" />
+          <button type="submit" class="btn btn-outline-danger btn-sm py-0">Delete</button>
+        </form>
+      </div>
+      <form method="POST" class="row g-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="hidden" name="action" value="edit" />
+        <input type="hidden" name="mcq_id" value="{{ q.id }}" />
+        <div class="col-12"><textarea name="question_text" rows="2" class="form-control form-control-sm">{{ q.question_text }}</textarea></div>
+        <div class="col-md-6"><input type="text" name="option_a" value="{{ q.option_a }}" class="form-control form-control-sm" /></div>
+        <div class="col-md-6"><input type="text" name="option_b" value="{{ q.option_b }}" class="form-control form-control-sm" /></div>
+        <div class="col-md-6"><input type="text" name="option_c" value="{{ q.option_c or '' }}" class="form-control form-control-sm" /></div>
+        <div class="col-md-6"><input type="text" name="option_d" value="{{ q.option_d or '' }}" class="form-control form-control-sm" /></div>
+        <div class="col-md-3">
+          <select name="correct_option" class="form-select form-select-sm">
+            <option value="" {% if not q.correct_option %}selected{% endif %}>Unverified</option>
+            {% for opt in ['A','B','C','D'] %}
+              <option value="{{ opt }}" {% if q.correct_option == opt %}selected{% endif %}>Answer: {{ opt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-7"><input type="text" name="explanation" value="{{ q.explanation or '' }}" class="form-control form-control-sm" placeholder="Explanation" /></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-outline-success btn-sm w-100">Save</button></div>
+      </form>
+    </div>
+  {% endfor %}
+
+  {% if pagination.pages > 1 %}
+    <nav class="mt-3">
+      <ul class="pagination pagination-sm justify-content-center mb-0">
+        {% if pagination.has_prev %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('admin.mcqs', filter=filt, chapter=chapter_filter, page=pagination.prev_num) }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ pagination.page }} of {{ pagination.pages }}</span></li>
+        {% if pagination.has_next %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('admin.mcqs', filter=filt, chapter=chapter_filter, page=pagination.next_num) }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

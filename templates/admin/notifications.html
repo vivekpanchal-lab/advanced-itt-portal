@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Notification Management — Admin{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 fw-bold mb-0">ICAI Notifications &amp; Exam Dates Management</h1>
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input type="hidden" name="action" value="refresh" />
+    <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-arrow-clockwise me-1"></i>Refresh ICAI Sources</button>
+  </form>
+</div>
+
+<div class="card-academic p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Publish Verified Official Advanced ITT Exam Date</h2>
+  <form method="POST" class="row g-2 small">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input type="hidden" name="action" value="add_exam_date" />
+    <div class="col-md-4"><input type="text" name="exam_cycle" class="form-control form-control-sm" placeholder="e.g. Advanced IT Test — June 2026" required /></div>
+    <div class="col-md-4"><input type="text" name="registration_open_date" class="form-control form-control-sm" placeholder="Registration Open Date" /></div>
+    <div class="col-md-4"><input type="text" name="registration_close_date" class="form-control form-control-sm" placeholder="Registration Last Date" /></div>
+    <div class="col-md-3"><input type="text" name="exam_date" class="form-control form-control-sm" placeholder="Exam Date" /></div>
+    <div class="col-md-3"><input type="text" name="admit_card_date" class="form-control form-control-sm" placeholder="Admit Card Date" /></div>
+    <div class="col-md-4"><input type="url" name="official_url" class="form-control form-control-sm" value="https://advit.icaiexam.icai.org/" required /></div>
+    <div class="col-md-2">
+      <div class="form-check mt-1">
+        <input type="checkbox" class="form-check-input" id="isConf" name="is_confirmed" value="1" />
+        <label class="form-check-label" for="isConf">Confirmed</label>
+      </div>
+    </div>
+    <div class="col-12"><button type="submit" class="btn btn-success btn-sm">Save Official Date Entry</button></div>
+  </form>
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h5 fw-bold mb-3">Scraper Fetch History &amp; Errors</h2>
+  <div class="table-responsive">
+    <table class="table table-sm small mb-0">
+      <thead><tr><th>Timestamp</th><th>Source</th><th>Status</th><th>Items</th><th>Error</th></tr></thead>
+      <tbody>
+        {% for f in fetch_logs %}
+          <tr>
+            <td>{{ f.fetched_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><code>{{ f.source_url }}</code></td>
+            <td><span class="badge bg-{{ 'success' if f.success else 'danger' }}">{{ 'OK' if f.success else 'ERROR' }}</span></td>
+            <td>{{ f.items_found }}</td>
+            <td class="text-danger">{{ f.error_message or '-' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-secondary">No fetch attempts logged yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

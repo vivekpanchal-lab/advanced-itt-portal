@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Welcome, {{ current_user.full_name }}</h1>
+    <div class="small text-secondary">{{ current_user.email }}</div>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    {% if current_user.has_full_access %}
+      <span class="badge bg-success fs-6 px-3 py-2"><i class="bi bi-patch-check-fill me-1"></i>Lifetime Access: APPROVED</span>
+    {% elif current_user.subscription_status == 'PAYMENT_PENDING' %}
+      <span class="badge bg-warning text-dark fs-6 px-3 py-2">Payment Pending Verification</span>
+    {% elif current_user.subscription_status == 'REJECTED' %}
+      <span class="badge bg-danger fs-6 px-3 py-2">Payment Rejected</span>
+      <a href="{{ url_for('payment.subscription') }}" class="btn btn-primary btn-sm">Retry &#8377;11 Payment</a>
+    {% else %}
+      <span class="badge bg-info text-dark fs-6 px-3 py-2">Free Trial: {{ current_user.trial_remaining }}/5 left</span>
+      <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning btn-sm fw-semibold">Unlock All for &#8377;11</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if not current_user.has_full_access and current_user.trial_remaining == 0 %}
+  <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <strong>Your free trial has been completed!</strong> Unlock the complete ICAI Advanced ITT MCQ question bank and practise without limitations. Get lifetime access for just <strong>&#8377;11</strong>.
+    </div>
+    <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary btn-sm fw-semibold">Pay &#8377;11 via UPI</a>
+  </div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3">
+      <div class="small text-secondary">Total ICAI MCQs</div>
+      <div class="stat-value text-primary">{{ total_mcqs }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3">
+      <div class="small text-secondary">Questions Attempted</div>
+      <div class="stat-value">{{ attempted_distinct }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3">
+      <div class="small text-secondary">Overall Accuracy</div>
+      <div class="stat-value text-success">{{ accuracy }}%</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3">
+      <div class="small text-secondary">Bookmarked MCQs</div>
+      <div class="stat-value text-warning">{{ bookmarks_count }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-academic p-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Quick Practice Actions</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('mcq.practice', mode='unattempted') }}" class="btn btn-primary">Continue Unattempted</a>
+        <a href="{{ url_for('mcq.question_bank') }}" class="btn btn-outline-primary">Chapter-wise Practice</a>
+        <a href="{{ url_for('mcq.practice', mode='incorrect') }}" class="btn btn-outline-danger">Review Incorrect</a>
+        <a href="{{ url_for('mcq.practice', mode='bookmarked') }}" class="btn btn-outline-warning">Bookmarked ({{ bookmarks_count }})</a>
+        <a href="{{ url_for('mock_test.hub') }}" class="btn btn-dark">Start Mock Exam</a>
+      </div>
+    </div>
+
+    <div class="card-academic p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Recent Mock Test Results</h2>
+        <a href="{{ url_for('mock_test.hub') }}" class="small text-decoration-none">All tests &rarr;</a>
+      </div>
+      {% if recent_tests %}
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>Test</th><th>Score</th><th>Accuracy</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              {% for t in recent_tests %}
+                <tr>
+                  <td>{{ t.title }}</td>
+                  <td>{{ t.score }}/{{ t.total_questions }}</td>
+                  <td>{{ t.accuracy_pct }}%</td>
+                  <td><span class="badge bg-secondary">{{ t.status }}</span></td>
+                  <td>
+                    {% if t.status == 'IN_PROGRESS' %}
+                      <a href="{{ url_for('mock_test.exam', test_id=t.id) }}" class="btn btn-xs btn-outline-primary py-0 px-2 small">Resume</a>
+                    {% else %}
+                      <a href="{{ url_for('mock_test.result', test_id=t.id) }}" class="btn btn-xs btn-outline-secondary py-0 px-2 small">Scorecard</a>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="small text-secondary mb-0">No mock tests attempted yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card-academic p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Latest ICAI Notifications</h2>
+        <a href="{{ url_for('notifications.icai_notifications') }}" class="small text-decoration-none">View all</a>
+      </div>
+      {% if latest_notifications %}
+        <ul class="list-unstyled small mb-0">
+          {% for n in latest_notifications %}
+            <li class="mb-2 pb-2 border-bottom">
+              <a href="{{ n.source_url }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium">{{ n.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="small text-secondary mb-2">No cached ICAI notices yet. Click below to fetch live official announcements.</p>
+        <a href="{{ url_for('notifications.icai_notifications') }}" class="btn btn-outline-primary btn-sm">Open ICAI Notifications</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

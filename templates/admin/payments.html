@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Payment Approval Management — Admin{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <h1 class="h3 fw-bold mb-0">Payment Approval Management</h1>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('admin.payments') }}" class="btn btn-sm btn-{{ 'primary' if not status_filter else 'outline-secondary' }}">All</a>
+    <a href="{{ url_for('admin.payments', status='PAYMENT_PENDING') }}" class="btn btn-sm btn-{{ 'warning' if status_filter=='PAYMENT_PENDING' else 'outline-warning' }}">Pending</a>
+    <a href="{{ url_for('admin.payments', status='APPROVED') }}" class="btn btn-sm btn-{{ 'success' if status_filter=='APPROVED' else 'outline-success' }}">Approved</a>
+    <a href="{{ url_for('admin.payments', status='REJECTED') }}" class="btn btn-sm btn-{{ 'danger' if status_filter=='REJECTED' else 'outline-danger' }}">Rejected</a>
+  </div>
+</div>
+
+<div class="card-academic p-4 mb-4">
+  <div class="table-responsive">
+    <table class="table align-middle small mb-0">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Student</th>
+          <th>Amount / UTR</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Screenshot</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><code>{{ o.order_id }}</code></td>
+            <td><strong>{{ o.user.full_name }}</strong><div class="text-secondary">{{ o.user.email }}</div></td>
+            <td>&#8377;{{ o.amount_inr }}<div class="text-secondary">{{ o.utr_reference or 'No UTR' }}</div></td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><span class="badge bg-{{ 'success' if o.status=='APPROVED' else ('danger' if o.status=='REJECTED' else 'warning text-dark') }}">{{ o.status }}</span></td>
+            <td>
+              {% if o.screenshot_filename %}
+                <a href="{{ url_for('admin.view_screenshot', filename=o.screenshot_filename) }}" target="_blank" class="btn btn-outline-primary btn-sm">View Proof</a>
+              {% else %}
+                <span class="text-secondary">None</span>
+              {% endif %}
+            </td>
+            <td style="min-width: 240px;">
+              {% if o.status != 'APPROVED' %}
+                <form method="POST" action="{{ url_for('admin.approve_payment', order_pk=o.id) }}" class="d-flex gap-1 mb-1">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <input type="text" name="admin_note" class="form-control form-control-sm" placeholder="Verification note" />
+                  <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                </form>
+                <form method="POST" action="{{ url_for('admin.reject_payment', order_pk=o.id) }}" class="d-flex gap-1">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <input type="text" name="rejection_reason" class="form-control form-control-sm" placeholder="Rejection reason" required />
+                  <button type="submit" class="btn btn-outline-danger btn-sm">Reject</button>
+                </form>
+              {% else %}
+                <span class="text-success small">Approved {{ o.reviewed_at.strftime('%Y-%m-%d') if o.reviewed_at else '' }}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-secondary py-4">No payment orders match this filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h5 fw-bold mb-3">Auditable Payment Approval History</h2>
+  <div class="table-responsive">
+    <table class="table table-sm small mb-0">
+      <thead><tr><th>Timestamp</th><th>Order</th><th>Action</th><th>Transition</th><th>Note</th></tr></thead>
+      <tbody>
+        {% for log in audit_logs %}
+          <tr>
+            <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>#{{ log.payment_order_id }}</td>
+            <td><span class="badge bg-dark">{{ log.action }}</span></td>
+            <td>{{ log.previous_status }} &rarr; {{ log.new_status }}</td>
+            <td>{{ log.note or '' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-secondary text-center">No audit entries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Test Result — {{ mock_test.title }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Mock Test Scorecard</h1>
+    <div class="small text-secondary">{{ mock_test.title }} · Status: {{ mock_test.status }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('mock_test.hub') }}" class="btn btn-primary btn-sm">Take Another Mock Test</a>
+    <a href="{{ url_for('student.dashboard') }}" class="btn btn-outline-secondary btn-sm">Dashboard</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card-academic p-3 text-center"><div class="small text-secondary">Score</div><div class="stat-value text-primary">{{ mock_test.score }}/{{ mock_test.total_questions }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3 text-center"><div class="small text-secondary">Accuracy</div><div class="stat-value text-success">{{ mock_test.accuracy_pct }}%</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3 text-center"><div class="small text-secondary">Incorrect</div><div class="stat-value text-danger">{{ mock_test.wrong_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card-academic p-3 text-center"><div class="small text-secondary">Unanswered</div><div class="stat-value text-secondary">{{ mock_test.unanswered_count }}</div></div></div>
+</div>
+
+<div class="card-academic p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Chapter-wise Performance</h2>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle small mb-0">
+      <thead><tr><th>Chapter</th><th class="text-center">Total</th><th class="text-center">Correct</th><th class="text-center">Wrong</th><th class="text-center">Unanswered</th></tr></thead>
+      <tbody>
+        {% for ch, st in chapter_stats.items() %}
+          <tr>
+            <td class="fw-medium">{{ ch }}</td>
+            <td class="text-center">{{ st.total }}</td>
+            <td class="text-center text-success fw-semibold">{{ st.correct }}</td>
+            <td class="text-center text-danger">{{ st.wrong }}</td>
+            <td class="text-center text-secondary">{{ st.unanswered }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h5 fw-bold mb-3">Question-by-Question Review</h2>
+  {% for mtq in mtqs %}
+    <div class="p-3 mb-2 border rounded small">
+      <div class="d-flex justify-content-between mb-1">
+        <span class="fw-bold">Q{{ mtq.question_order }}. {{ mtq.mcq.question_text }}</span>
+        {% if mtq.is_correct is true %}
+          <span class="badge bg-success">Correct</span>
+        {% elif mtq.is_correct is false %}
+          <span class="badge bg-danger">Incorrect</span>
+        {% else %}
+          <span class="badge bg-secondary">Unanswered</span>
+        {% endif %}
+      </div>
+      <div class="text-secondary">
+        Your Answer: <strong>{{ mtq.selected_option or 'None' }}</strong> &nbsp;|&nbsp;
+        Official Answer: <strong class="text-success">{{ mtq.mcq.correct_option }}</strong> &nbsp;|&nbsp;
+        Source: {{ mtq.mcq.module }} · {{ mtq.mcq.chapter }}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Advanced ITT MCQ Practice Portal — ICAI AICITSS Exam Prep{% endblock %}
+{% block content %}
+<section class="hero-banner p-4 p-lg-5 mb-4">
+  <div class="row align-items-center gy-4">
+    <div class="col-lg-8">
+      <span class="badge bg-warning text-dark mb-2 px-3 py-2">ICAI AICITSS Part-A · January 2025 Edition</span>
+      <h1 class="display-6 fw-bold mb-3">Master the ICAI Advanced ITT Examination</h1>
+      <p class="lead opacity-90 mb-4">
+        Practise all <strong>{{ total_mcqs }} official MCQs</strong> extracted verbatim from both ICAI Advanced ITT study modules — with chapter-wise drills, timed mock tests, and live ICAI exam notifications.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('student.dashboard') }}" class="btn btn-warning btn-lg fw-semibold">Go to Dashboard</a>
+          <a href="{{ url_for('mcq.question_bank') }}" class="btn btn-outline-light btn-lg">Open Question Bank</a>
+        {% else %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-warning btn-lg fw-semibold">Start Free (5 Trial MCQs)</a>
+          <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Student Login</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="bg-white text-dark rounded-3 p-4 shadow-sm">
+        <div class="small text-uppercase text-muted fw-semibold">Simple One-Time Pricing</div>
+        <div class="display-5 fw-bold text-primary my-1">&#8377;11 <span class="fs-6 fw-normal text-muted">lifetime</span></div>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Free registration &amp; 5 trial MCQs</li>
+          <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> All {{ total_mcqs }} MCQs (Module 1 &amp; Module 2)</li>
+          <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Unlimited timed Mock Examinations</li>
+          <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-1"></i> Zero recurring fees or renewals</li>
+        </ul>
+        <a href="{{ url_for('payment.subscription') if current_user.is_authenticated else url_for('auth.register') }}" class="btn btn-primary w-100">Unlock Full Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3 text-center">
+      <div class="stat-value text-primary">{{ total_mcqs }}</div>
+      <div class="small text-secondary">Total ICAI MCQs</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3 text-center">
+      <div class="stat-value text-primary">{{ mod1_count }}</div>
+      <div class="small text-secondary">Module 1 MCQs</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3 text-center">
+      <div class="stat-value text-primary">{{ mod2_count }}</div>
+      <div class="small text-secondary">Module 2 MCQs</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card-academic p-3 text-center">
+      <div class="stat-value text-primary">{{ chapter_count }}</div>
+      <div class="small text-secondary">Covered Chapters</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-academic p-4 h-100">
+      <h2 class="h5 fw-bold mb-3">Complete Syllabus Coverage</h2>
+      <div class="row g-3 small">
+        <div class="col-md-6">
+          <div class="fw-semibold text-primary mb-1">Module 1 — FAFD, Cyber Security &amp; ERP</div>
+          <ul class="mb-0 ps-3">
+            <li>Unit 1: Forensic Accounting &amp; Fraud Detection</li>
+            <li>Unit 2: Digital Forensics &amp; Cyber Security (8 Ch.)</li>
+            <li>Unit 5: Microsoft Dynamics 365 Finance &amp; Ops (6 Ch.)</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <div class="fw-semibold text-primary mb-1">Module 2 — Data Analytics</div>
+          <ul class="mb-0 ps-3">
+            <li>Unit 1: Microsoft Power BI (5 Ch., 17 Topics)</li>
+            <li>Unit 2: Python for Data Science, Analysis &amp; Viz</li>
+            <li>Unit 3: KNIME Analytics Platform (6 Ch.)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-academic p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Latest ICAI Notifications</h2>
+        <a href="{{ url_for('notifications.icai_notifications') }}" class="small text-decoration-none">View all &rarr;</a>
+      </div>
+      {% if latest_notifications %}
+        <ul class="list-unstyled mb-0 small">
+          {% for n in latest_notifications %}
+            <li class="mb-2 pb-2 border-bottom">
+              <a href="{{ n.source_url }}" target="_blank" rel="noopener noreferrer" class="fw-medium text-decoration-none">{{ n.title }}</a>
+              {% if n.published_date %}<div class="text-secondary">{{ n.published_date }}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="small text-secondary mb-2">Live ICAI notifications can be fetched directly from official ICAI portals.</p>
+        <a href="{{ url_for('notifications.icai_notifications') }}" class="btn btn-outline-primary btn-sm">Check Official ICAI Notices</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

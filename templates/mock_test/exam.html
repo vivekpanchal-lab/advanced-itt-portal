@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ mock_test.title }} — Exam Interface{% endblock %}
+{% block content %}
+<div id="mockExamApp"
+     data-test-id="{{ mock_test.id }}"
+     data-questions='{{ questions_payload|tojson }}'
+     data-remaining-seconds="{{ remaining_seconds }}">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h1 class="h5 fw-bold mb-0">{{ mock_test.title }}</h1>
+      <div id="examQMeta" class="small text-secondary"></div>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span id="saveStatus" class="small text-secondary">Saved</span>
+      <span id="examTimer" class="badge bg-dark timer-badge px-3 py-2">--:--</span>
+      <form id="examSubmitForm" method="POST" action="{{ url_for('mock_test.submit', test_id=mock_test.id) }}" onsubmit="return confirm('Submit this mock test now?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <input type="hidden" id="timedOutInput" name="timed_out" value="0" />
+        <button type="submit" class="btn btn-danger btn-sm fw-semibold">Submit Exam</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card-academic p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span id="examQNum" class="badge bg-primary"></span>
+          <div class="d-flex gap-2">
+            <button id="btnMarkReview" type="button" class="btn btn-outline-warning btn-sm">Mark for Review</button>
+            <button id="btnClearResp" type="button" class="btn btn-outline-secondary btn-sm">Clear Response</button>
+          </div>
+        </div>
+        <div id="examQText" class="fs-5 fw-semibold mb-4" style="white-space: pre-line;"></div>
+        <div id="examQOptions" class="mb-3"></div>
+        <div class="d-flex justify-content-between pt-3 border-top">
+          <button id="btnExamPrev" type="button" class="btn btn-outline-secondary">Previous</button>
+          <button id="btnExamNext" type="button" class="btn btn-primary">Next</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-academic p-3">
+        <h2 class="h6 fw-bold mb-2">Question Palette</h2>
+        <div class="d-flex gap-2 small mb-3">
+          <span class="badge bg-success">Answered</span>
+          <span class="badge bg-warning text-dark">Review</span>
+          <span class="badge bg-light text-dark border">Unvisited</span>
+        </div>
+        <div id="examPalette" class="q-palette-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/mock_test.js') }}"></script>
+{% endblock %}

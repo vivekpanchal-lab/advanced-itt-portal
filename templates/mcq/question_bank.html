@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}MCQ Question Bank — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-1">ICAI Advanced ITT MCQ Question Bank</h1>
+    <p class="small text-secondary mb-0">All {{ total_mcqs }} official MCQs across Module 1 and Module 2 — choose a practice mode or drill down by chapter or topic.</p>
+  </div>
+  {% if not current_user.has_full_access %}
+    <span class="badge bg-info text-dark fs-6 px-3 py-2">Free Trial: {{ current_user.trial_remaining }}/5 left</span>
+  {% endif %}
+</div>
+
+<div class="card-academic p-4 mb-4">
+  <h2 class="h6 fw-bold text-uppercase text-secondary mb-3">Practice Modes</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ url_for('mcq.practice', mode='full') }}" class="btn btn-primary btn-sm">Full Question Bank ({{ total_mcqs }})</a>
+    <a href="{{ url_for('mcq.practice', mode='random') }}" class="btn btn-outline-primary btn-sm">Random Practice</a>
+    <a href="{{ url_for('mcq.practice', mode='unattempted') }}" class="btn btn-outline-primary btn-sm">Unattempted Questions</a>
+    <a href="{{ url_for('mcq.practice', mode='attempted') }}" class="btn btn-outline-secondary btn-sm">Previously Attempted</a>
+    <a href="{{ url_for('mcq.practice', mode='incorrect') }}" class="btn btn-outline-danger btn-sm">Incorrectly Answered ({{ incorrect_count }})</a>
+    <a href="{{ url_for('mcq.practice', mode='bookmarked') }}" class="btn btn-outline-warning btn-sm">Bookmarked ({{ bookmarked_count }})</a>
+  </div>
+</div>
+
+<div class="card-academic p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Chapter-wise Practice</h2>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle small mb-0">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Unit</th>
+          <th>Chapter</th>
+          <th class="text-center">MCQs</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in chapters %}
+          <tr>
+            <td><span class="badge bg-primary-subtle text-primary">{{ row.module }}</span></td>
+            <td>{{ row.unit }}</td>
+            <td class="fw-medium">{{ row.chapter }}</td>
+            <td class="text-center">
+              <span class="fw-bold">{{ row.total }}</span>
+              {% if row.flagged and row.flagged > 0 %}
+                <span class="badge bg-warning-subtle text-warning-emphasis ms-1" title="No printed answer key in official ICAI PDF">{{ row.flagged }} unkeyed</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a href="{{ url_for('mcq.practice', mode='chapter', chapter=row.chapter) }}" class="btn btn-outline-primary btn-sm">Practise</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card-academic p-4">
+  <h2 class="h5 fw-bold mb-3">Topic-wise Practice</h2>
+  <div class="row g-2 small">
+    {% for t in topics %}
+      <div class="col-md-6 col-lg-4">
+        <a href="{{ url_for('mcq.practice', mode='topic', topic=t.topic) }}" class="d-flex justify-content-between align-items-center p-2 border rounded text-decoration-none text-body">
+          <span class="text-truncate me-2">{{ t.topic }}</span>
+          <span class="badge bg-secondary">{{ t.total }}</span>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

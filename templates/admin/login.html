@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Administrator Login — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="card-academic p-4 p-lg-5 mx-auto" style="max-width: 440px;">
+  <span class="badge bg-dark mb-2">Restricted Area</span>
+  <h1 class="h4 fw-bold mb-1">Administrator Sign In</h1>
+  <p class="small text-secondary mb-4">Authorized portal administrators only. Create an initial admin account using <code>python manage.py create-admin</code>.</p>
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="mb-3">
+      <label class="form-label" for="email">Admin Email</label>
+      <input type="email" id="email" name="email" value="{{ email or '' }}" class="form-control" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="password">Password</label>
+      <input type="password" id="password" name="password" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-dark w-100">Sign In to Admin Panel</button>
+  </form>
+</div>
+{% endblock %}

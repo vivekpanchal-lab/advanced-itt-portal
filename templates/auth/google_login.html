@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Google Login — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="card-academic p-4 p-lg-5 mx-auto text-center" style="max-width: 520px;">
+  <i class="bi bi-google display-5 text-primary mb-2"></i>
+  <h1 class="h4 fw-bold">Sign in with Google</h1>
+  {% if not oauth_configured %}
+    <p class="small text-secondary mt-2">
+      Google OAuth 2.0 is supported by this application but has not yet been configured with a <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in the server environment (<code>.env</code>).
+    </p>
+    <p class="small text-secondary">
+      You can still register and log in for free using your email address and password.
+    </p>
+  {% endif %}
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Email Login</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline-primary">Free Registration</a>
+  </div>
+</div>
+{% endblock %}

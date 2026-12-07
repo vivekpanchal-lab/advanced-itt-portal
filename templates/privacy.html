@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — Advanced ITT MCQ Practice Portal{% endblock %}
+{% block content %}
+<div class="card-academic p-4 p-lg-5">
+  <h1 class="h3 fw-bold mb-3">Privacy Policy</h1>
+  <p class="small text-secondary">Last updated: 2026</p>
+  <h2 class="h6 fw-bold mt-3">1. Information We Collect</h2>
+  <p>We collect only the information necessary to operate your student account: your full name, email address, hashed password (or Google OAuth identifier), MCQ practice progress, mock test scores, and optional UPI payment verification screenshots.</p>
+  <h2 class="h6 fw-bold mt-3">2. Payment Proof Security</h2>
+  <p>Uploaded UPI payment screenshots are stored privately outside public web directories and are accessible exclusively to authenticated portal administrators for manual verification of your &#8377;11 subscription.</p>
+  <h2 class="h6 fw-bold mt-3">3. Data Usage &amp; Retention</h2>
+  <p>We never sell, rent, or trade student personal data. Activity logs and payment audit trails are retained strictly for account security and subscription verification.</p>
+  <h2 class="h6 fw-bold mt-3">4. Contact</h2>
+  <p>For data deletion or privacy requests, please use the <a href="{{ url_for('main.contact') }}">Contact page</a>.</p>
+</div>
+{% endblock %}

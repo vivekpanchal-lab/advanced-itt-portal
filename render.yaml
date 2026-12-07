@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: advanced-itt-mcq-portal
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT "app:create_app()"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: FLASK_ENV
+        value: production
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: advanced-itt-db
+          property: connectionString
+      - key: UPI_ID
+        value: panchalvivek1005-1@okaxis
+      - key: UPI_PAYEE_NAME
+        value: Vivek Panchal
+      - key: WHATSAPP_NUMBER
+        value: "918830049935"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_NAME
+        value: Vivek Panchal
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+
+databases:
+  - name: advanced-itt-db
+    plan: free
+    databaseName: advanced_itt_portal
+    user: advitt_user
