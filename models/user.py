@@ -1,5 +1,6 @@
-"""User, authentication, subscription state, and activity log models."""
+"""User, authentication, subscription state, single-device session token, and activity log models."""
 
+import secrets
 from datetime import datetime, timezone
 from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -31,6 +32,9 @@ class User(UserMixin, db.Model):
     is_active_account = db.Column(db.Boolean, nullable=False, default=True)
     email_verified = db.Column(db.Boolean, nullable=False, default=False)
 
+    # Single-device session lock: rotated on every login so older devices are logged out
+    active_session_token = db.Column(db.String(64), nullable=True)
+
     # Subscription & Free Trial tracking (enforced server-side)
     subscription_status = db.Column(db.String(32), nullable=False, default="FREE_TRIAL", index=True)
     trial_attempts_used = db.Column(db.Integer, nullable=False, default=0)
@@ -59,6 +63,12 @@ class User(UserMixin, db.Model):
         if not self.password_hash:
             return False
         return check_password_hash(self.password_hash, raw_password)
+
+    def rotate_session_token(self) -> str:
+        """Issue a fresh session token so only the most recent device remains logged in."""
+        token = secrets.token_hex(32)
+        self.active_session_token = token
+        return token
 
     @property
     def is_active(self) -> bool:
