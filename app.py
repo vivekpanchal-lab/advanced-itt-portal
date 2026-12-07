@@ -8,11 +8,12 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, render_template
+from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-from flask_login import LoginManager
+from flask_login import LoginManager, current_user, logout_user
 from flask_wtf.csrf import CSRFProtect
+from sqlalchemy import inspect, text
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import Config
@@ -32,6 +33,20 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["300 per hour", "
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+
+def ensure_single_session_column() -> None:
+    """
+    Idempotent schema upgrade for already-live PostgreSQL or SQLite databases:
+    adds users.active_session_token if missing without losing any existing data.
+    """
+    inspector = inspect(db.engine)
+    if "users" not in inspector.get_table_names():
+        return
+    cols = {c["name"] for c in inspector.get_columns("users")}
+    if "active_session_token" not in cols:
+        with db.engine.begin() as conn:
+            conn.execute(text("ALTER TABLE users ADD COLUMN active_session_token VARCHAR(64)"))
 
 
 def seed_mcqs_if_empty(app: Flask) -> int:
@@ -144,6 +159,27 @@ def create_app(config_class=Config) -> Flask:
     app.register_blueprint(notifications_bp)
     app.register_blueprint(admin_bp)
 
+    # Single-Device Simultaneous Login Enforcement
+    @app.before_request
+    def enforce_single_device_session():
+        if request.endpoint == "static" or not current_user.is_authenticated:
+            return None
+        db_token = current_user.active_session_token
+        cookie_token = session.get("active_session_token")
+        if db_token and cookie_token != db_token:
+            was_admin = current_user.is_admin
+            logout_user()
+            session.pop("active_session_token", None)
+            msg = (
+                "You have been logged out because this email was signed in on another device. "
+                "Only one active device is allowed per account at a time."
+            )
+            if request.path.startswith("/api/") or "/api/" in request.path or request.is_json:
+                return jsonify({"ok": False, "session_expired": True, "message": msg}), 401
+            flash(msg, "warning")
+            return redirect(url_for("admin.admin_login" if was_admin else "auth.login"))
+        return None
+
     # Global security headers
     @app.after_request
     def add_security_headers(response):
@@ -167,6 +203,7 @@ def create_app(config_class=Config) -> Flask:
 
     with app.app_context():
         db.create_all()
+        ensure_single_session_column()
         if not app.config.get("TESTING"):
             seed_mcqs_if_empty(app)
             bootstrap_admin_from_env()
