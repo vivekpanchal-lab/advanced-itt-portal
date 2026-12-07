@@ -1,8 +1,8 @@
-"""User registration, email/password login, Google OAuth 2.0, logout, forgot password, and email verification."""
+"""User registration, email/password login, Google OAuth 2.0, single-device session lock, logout, forgot password, and email verification."""
 
 from datetime import datetime, timezone
 
-from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
 from models import User, db
@@ -16,6 +16,15 @@ from services.auth_service import (
 )
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
+
+
+def _establish_single_device_login(user: User, remember: bool = False) -> None:
+    """Rotate user's DB session token and store it in this device's cookie session."""
+    token = user.rotate_session_token()
+    user.last_login_at = datetime.now(timezone.utc)
+    db.session.commit()
+    login_user(user, remember=remember)
+    session["active_session_token"] = token
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
@@ -65,9 +74,7 @@ def register():
             f"Hi {user.full_name},\n\nClick the link below to verify your email:\n{verify_url}\n",
         )
 
-        login_user(user)
-        user.last_login_at = datetime.now(timezone.utc)
-        db.session.commit()
+        _establish_single_device_login(user)
         log_user_activity(db, user.id, "REGISTER", "New free student account registered.")
         flash("Welcome! Your free account is ready with 5 free trial MCQ attempts.", "success")
         return redirect(url_for("student.dashboard"))
@@ -93,10 +100,11 @@ def login():
             flash("Your account is currently suspended. Please contact the administrator.", "danger")
             return render_template("auth/login.html", email=email)
 
-        login_user(user, remember=remember)
-        user.last_login_at = datetime.now(timezone.utc)
-        db.session.commit()
-        log_user_activity(db, user.id, "LOGIN", "Logged in with email & password.")
+        had_other_session = bool(user.active_session_token)
+        _establish_single_device_login(user, remember=remember)
+        log_user_activity(db, user.id, "LOGIN", "Logged in with email & password (single-device session rotated).")
+        if had_other_session:
+            flash("Signed in successfully. Any previous session on another device has been logged out.", "info")
         next_url = request.args.get("next")
         if next_url and next_url.startswith("/"):
             return redirect(next_url)
@@ -143,6 +151,7 @@ def google_callback():
             trial_attempts_used=0,
         )
         db.session.add(user)
+        db.session.commit()
     else:
         if not user.google_id and google_sub:
             user.google_id = google_sub
@@ -150,10 +159,8 @@ def google_callback():
             flash("Your account is suspended. Please contact the administrator.", "danger")
             return redirect(url_for("auth.login"))
 
-    user.last_login_at = datetime.now(timezone.utc)
-    db.session.commit()
-    login_user(user)
-    log_user_activity(db, user.id, "GOOGLE_LOGIN", "Authenticated via Google OAuth 2.0.")
+    _establish_single_device_login(user)
+    log_user_activity(db, user.id, "GOOGLE_LOGIN", "Authenticated via Google OAuth 2.0 (single-device session rotated).")
     flash(f"Signed in as {user.full_name} via Google.", "success")
     return redirect(url_for("student.dashboard"))
 
@@ -162,6 +169,9 @@ def google_callback():
 @login_required
 def logout():
     uid = current_user.id
+    current_user.active_session_token = None
+    db.session.commit()
+    session.pop("active_session_token", None)
     logout_user()
     log_user_activity(db, uid, "LOGOUT", "User logged out.")
     flash("You have been logged out securely.", "info")
@@ -207,6 +217,7 @@ def reset_password(token):
             flash(err, "danger")
             return render_template("auth/reset_password.html", token=token)
         user.set_password(password)
+        user.active_session_token = None  # Force logout on all existing devices after password reset
         db.session.commit()
         log_user_activity(db, user.id, "PASSWORD_RESET", "Password updated via signed reset token.")
         flash("Your password has been updated. Please log in.", "success")

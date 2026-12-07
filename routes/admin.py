@@ -14,6 +14,7 @@ from flask import (
     render_template,
     request,
     send_from_directory,
+    session,
     url_for,
 )
 from flask_login import current_user, login_user
@@ -49,9 +50,11 @@ def admin_login():
         if not user or not user.check_password(password):
             flash("Invalid administrator credentials.", "danger")
             return render_template("admin/login.html", email=email)
-        login_user(user)
+        token = user.rotate_session_token()
         user.last_login_at = datetime.now(timezone.utc)
         db.session.commit()
+        login_user(user)
+        session['active_session_token'] = token
         log_user_activity(db, user.id, "ADMIN_LOGIN", "Administrator signed in.")
         return redirect(url_for("admin.dashboard"))
 
