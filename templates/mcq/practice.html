@@ -20,7 +20,7 @@
 <div id="trialUpgradeBanner" class="card-academic border-warning p-4 mb-4 {% if not trial_locked %}d-none{% endif %}">
   <h2 class="h5 fw-bold text-primary mb-2">Unlock Unlimited ICAI Advanced ITT Practice</h2>
   <p class="mb-3">{{ trial_exhausted_message }}</p>
-  <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary fw-semibold">Unlock Lifetime Access for &#8377;11</a>
+  <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary fw-semibold">Unlock Lifetime Access — <del class="opacity-75">&#8377;49</del> &#8377;29 Offer</a>
 </div>
 
 {% if not trial_locked and questions_payload %}

@@ -13,7 +13,7 @@ mcq_bp = Blueprint("mcq", __name__)
 TRIAL_EXHAUSTED_MESSAGE = (
     "Your free trial has been completed! "
     "Unlock the complete ICAI Advanced ITT MCQ question bank and practise without limitations. "
-    "Get lifetime access for just ₹11."
+    "Get lifetime access for just ₹29 (Limited-Time Offer — originally ₹49)."
 )
 
 

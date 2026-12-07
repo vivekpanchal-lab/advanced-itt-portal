@@ -18,7 +18,7 @@ def _require_paid_access():
     """Enforce paid subscription on backend for Mock Examinations."""
     if not current_user.has_full_access:
         flash(
-            "Mock Examinations require an approved ₹11 lifetime subscription. Unlock full access below!",
+            "Mock Examinations require an approved ₹29 lifetime subscription (Limited-Time Offer — originally ₹49). Unlock full access below!",
             "warning",
         )
         return redirect(url_for("payment.subscription"))

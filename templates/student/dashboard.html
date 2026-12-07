@@ -13,10 +13,10 @@
       <span class="badge bg-warning text-dark fs-6 px-3 py-2">Payment Pending Verification</span>
     {% elif current_user.subscription_status == 'REJECTED' %}
       <span class="badge bg-danger fs-6 px-3 py-2">Payment Rejected</span>
-      <a href="{{ url_for('payment.subscription') }}" class="btn btn-primary btn-sm">Retry &#8377;11 Payment</a>
+      <a href="{{ url_for('payment.subscription') }}" class="btn btn-primary btn-sm">Retry &#8377;29 Payment</a>
     {% else %}
       <span class="badge bg-info text-dark fs-6 px-3 py-2">Free Trial: {{ current_user.trial_remaining }}/5 left</span>
-      <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning btn-sm fw-semibold">Unlock All for &#8377;11</a>
+      <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning btn-sm fw-semibold">Unlock All <del class="opacity-75">&#8377;49</del> &#8377;29</a>
     {% endif %}
   </div>
 </div>
@@ -24,9 +24,9 @@
 {% if not current_user.has_full_access and current_user.trial_remaining == 0 %}
   <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
-      <strong>Your free trial has been completed!</strong> Unlock the complete ICAI Advanced ITT MCQ question bank and practise without limitations. Get lifetime access for just <strong>&#8377;11</strong>.
+      <strong>Your free trial has been completed!</strong> Unlock the complete ICAI Advanced ITT MCQ question bank and practise without limitations. Limited-time offer going on: get lifetime access for just <del class="text-muted">&#8377;49</del> <strong>&#8377;29</strong>.
     </div>
-    <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary btn-sm fw-semibold">Pay &#8377;11 via UPI</a>
+    <a href="{{ url_for('payment.upi_payment') }}" class="btn btn-primary btn-sm fw-semibold">Pay &#8377;29 via UPI</a>
   </div>
 {% endif %}
 

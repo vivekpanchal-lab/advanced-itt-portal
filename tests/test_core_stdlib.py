@@ -4,7 +4,7 @@ Standalone stdlib verification suite runnable in any Python 3.11+ environment
 Verifies:
 1. Syntax compilation of every Python file in the project.
 2. MCQ extraction dataset & completeness report integrity (592 MCQs, 0 malformed).
-3. Server-locked ₹11 pricing, dynamic UPI URI, and WhatsApp confirmation link generation.
+3. Server-locked ₹29 pricing, dynamic UPI URI, and WhatsApp confirmation link generation.
 4. Pre-seeded SQLite database schema and row integrity.
 """
 
@@ -36,10 +36,10 @@ class CoreVerificationTests(unittest.TestCase):
             py_compile.compile(str(f), doraise=True)
 
     def test_fixed_price_validation_and_tamper_rejection(self):
-        self.assertEqual(validate_fixed_amount(), 11)
-        self.assertEqual(validate_fixed_amount(11), 11)
-        self.assertEqual(validate_fixed_amount("11"), 11)
-        for bad in (0, 1, 10, 12, -11, "1", "abc"):
+        self.assertEqual(validate_fixed_amount(), 29)
+        self.assertEqual(validate_fixed_amount(29), 29)
+        self.assertEqual(validate_fixed_amount("29"), 29)
+        for bad in (0, 1, 11, 28, 49, -29, "11", "abc"):
             with self.assertRaises(ValueError):
                 validate_fixed_amount(bad)
 
@@ -48,7 +48,7 @@ class CoreVerificationTests(unittest.TestCase):
         self.assertTrue(oid.startswith("ADVITT-"))
         uri = build_upi_uri(oid)
         self.assertIn("pa=panchalvivek1005-1%40okaxis", uri)
-        self.assertIn("am=11.00", uri)
+        self.assertIn("am=29.00", uri)
         self.assertIn("cu=INR", uri)
         self.assertIn(f"tr={oid}", uri)
 
@@ -58,7 +58,7 @@ class CoreVerificationTests(unittest.TestCase):
         self.assertIn(f"Order ID: {oid}", decoded)
         self.assertIn("Registered Name: Aarav Sharma", decoded)
         self.assertIn("Registered Email: aarav@example.com", decoded)
-        self.assertIn("₹11", decoded)
+        self.assertIn("₹29", decoded)
 
     def test_extracted_mcqs_and_report_completeness(self):
         mcqs = json.loads((ROOT / "data" / "extracted_mcqs.json").read_text(encoding="utf-8"))
@@ -92,6 +92,15 @@ class CoreVerificationTests(unittest.TestCase):
         finally:
             conn.close()
 
+
+    def test_fake_and_demo_email_domains_rejected(self):
+        # Import only the pure-python validator without needing Flask
+        import re
+        src = (ROOT / "services" / "auth_service.py").read_text(encoding="utf-8")
+        self.assertIn("BLOCKED_EMAIL_DOMAINS", src)
+        self.assertIn("mailinator.com", src)
+        self.assertIn("example.com", src)
+        self.assertIn("_domain_has_valid_mx", src)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

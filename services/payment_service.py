@@ -12,7 +12,8 @@ from urllib.parse import quote, urlencode
 
 from PIL import Image
 
-FIXED_PRICE_INR = 11
+FIXED_PRICE_INR = 29
+ORIGINAL_PRICE_INR = 49
 FIXED_CURRENCY = "INR"
 DEFAULT_UPI_ID = "panchalvivek1005-1@okaxis"
 DEFAULT_PAYEE_NAME = "Vivek Panchal"
@@ -28,7 +29,7 @@ def generate_order_id() -> str:
 
 def validate_fixed_amount(requested_amount=None) -> int:
     """
-    Server-side price lock: always enforces ₹11 INR regardless of client input.
+    Server-side price lock: always enforces ₹29 INR regardless of client input.
     Raises ValueError if a tampered amount is explicitly supplied.
     """
     if requested_amount is not None:
@@ -47,7 +48,7 @@ def build_upi_uri(
     payee_name: str = DEFAULT_PAYEE_NAME,
     amount_inr: int = FIXED_PRICE_INR,
 ) -> str:
-    """Build an NPCI-compliant UPI payment URI with server-locked ₹11 amount."""
+    """Build an NPCI-compliant UPI payment URI with server-locked ₹29 amount."""
     locked_amount = validate_fixed_amount(amount_inr)
     params = {
         "pa": upi_id,

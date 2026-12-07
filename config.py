@@ -1,4 +1,4 @@
-"""Application configuration with server-locked pricing and Render/PostgreSQL support."""
+"""Application configuration with server-locked pricing, Render/PostgreSQL, and SMTP OTP support."""
 
 import os
 from datetime import timedelta
@@ -26,7 +26,8 @@ class Config:
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
 
     # Server-locked pricing & payment constants (NEVER overridable from client input)
-    FIXED_SUBSCRIPTION_PRICE_INR = 11
+    FIXED_SUBSCRIPTION_PRICE_INR = 29
+    ORIGINAL_SUBSCRIPTION_PRICE_INR = 49
     CURRENCY_CODE = "INR"
     FREE_TRIAL_LIMIT = 5
     UPI_ID = os.environ.get("UPI_ID", "panchalvivek1005-1@okaxis")
@@ -34,7 +35,6 @@ class Config:
     WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "918830049935")
 
     # Private upload storage (outside static/ so screenshots are never publicly browsable)
-    # Set UPLOAD_FOLDER=/var/data/uploads if using a Render Persistent Disk
     UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER") or str(BASE_DIR / "uploads" / "payment_screenshots")
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB max upload
     ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
@@ -52,6 +52,14 @@ class Config:
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
     GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration"
 
+    # SMTP Email & OTP Verification
+    MAIL_SERVER = os.environ.get("MAIL_SERVER", "")
+    MAIL_PORT = int(os.environ.get("MAIL_PORT", "587"))
+    MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "")
+    MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
+    MAIL_FROM = os.environ.get("MAIL_FROM", "") or os.environ.get("MAIL_USERNAME", "noreply@example.com")
+    OTP_EXPIRY_MINUTES = 10
+
     # Rate Limiting
     RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")
 
@@ -65,3 +73,4 @@ class TestingConfig(Config):
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     WTF_CSRF_ENABLED = False
     SESSION_COOKIE_SECURE = False
+    MAIL_SERVER = ""

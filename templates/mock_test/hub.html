@@ -7,7 +7,7 @@
     <p class="small text-secondary mb-0">Timed exam simulations drawn from {{ total_verified }} verified official ICAI MCQs with live answer persistence and chapter-wise analytics.</p>
   </div>
   {% if not current_user.has_full_access %}
-    <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning fw-semibold">Unlock Mock Tests for &#8377;11</a>
+    <a href="{{ url_for('payment.subscription') }}" class="btn btn-warning fw-semibold">Unlock Mock Tests — <del class="opacity-75">&#8377;49</del> &#8377;29</a>
   {% endif %}
 </div>
 

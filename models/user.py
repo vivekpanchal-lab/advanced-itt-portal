@@ -1,4 +1,4 @@
-"""User, authentication, subscription state, single-device session token, and activity log models."""
+"""User, authentication, subscription state, single-device session token, Email OTP, and activity log models."""
 
 import secrets
 from datetime import datetime, timezone
@@ -94,6 +94,27 @@ class User(UserMixin, db.Model):
         if self.has_full_access:
             return True
         return (self.trial_attempts_used or 0) < 5
+
+
+class EmailOTP(db.Model):
+    """Stores hashed 6-digit email OTPs for pending student registrations (10-minute TTL)."""
+
+    __tablename__ = "email_otps"
+
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(180), nullable=False, index=True)
+    full_name = db.Column(db.String(120), nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
+    otp_hash = db.Column(db.String(256), nullable=False)
+    attempts = db.Column(db.Integer, nullable=False, default=0)
+    expires_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+
+    def set_otp(self, code: str) -> None:
+        self.otp_hash = generate_password_hash(code, method="pbkdf2:sha256", salt_length=12)
+
+    def verify_otp(self, code: str) -> bool:
+        return check_password_hash(self.otp_hash, (code or "").strip())
 
 
 class UserActivityLog(db.Model):

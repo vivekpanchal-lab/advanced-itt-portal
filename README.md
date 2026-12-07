@@ -14,8 +14,8 @@ A complete, responsive, production-ready educational web application built with 
   - **18 MCQs** (Module 1, Unit 1 — FAFD) have no printed answer key in the official PDF and are transparently flagged (`needs_manual_review = True`, `correct_option = NULL`) for administrator verification rather than guessed.
   - **2 Duplicate Questions** identified and logged in `data/mcq_import_report.json`.
 - **Free Registration & Server-Enforced 5-Question Free Trial:** Registration and login (email/password + optional Google OAuth 2.0) are always free. Every new student receives exactly 5 free trial MCQ attempts enforced on the backend (`/api/mcq/attempt`).
-- **One-Time ₹11 Lifetime Subscription with UPI QR & WhatsApp Verification:**
-  - Price locked server-side at **₹11 INR** (`panchalvivek1005-1@okaxis`). Tampered client amounts are rejected.
+- **One-Time ₹29 Lifetime Subscription (Offer — Originally ₹49) with UPI QR & WhatsApp Verification:**
+  - Price locked server-side at **₹29 INR** (`panchalvivek1005-1@okaxis`). Tampered client amounts are rejected.
   - Dynamic UPI QR code (`upi://pay?...`) with unique Order ID.
   - Prepopulated **Confirm Payment on WhatsApp** button (`https://wa.me/918830049935`) with dynamic Order ID, registered name, and registered email.
   - Private screenshot upload stored outside `static/` (`uploads/payment_screenshots/`), accessible only to authenticated administrators. Payments are never auto-approved.

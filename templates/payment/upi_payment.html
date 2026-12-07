@@ -1,10 +1,11 @@
 {% extends "base.html" %}
-{% block title %}UPI QR Payment (&#8377;11) — Advanced ITT MCQ Portal{% endblock %}
+{% block title %}UPI QR Payment (&#8377;29 Offer) — Advanced ITT MCQ Portal{% endblock %}
 {% block content %}
 <div class="row g-4">
   <div class="col-lg-6">
     <div class="card-academic p-4 text-center">
-      <h1 class="h4 fw-bold mb-2">UPI Payment — &#8377;{{ fixed_price }}</h1>
+      <span class="badge bg-danger mb-2">Limited-Time Offer Going On</span>
+      <h1 class="h4 fw-bold mb-2">UPI Payment — <span class="text-secondary text-decoration-line-through me-1">&#8377;{{ original_price }}</span> &#8377;{{ fixed_price }}</h1>
       <p class="small text-secondary mb-3">
         Scan this QR code using any supported UPI application and complete your payment of &#8377;{{ fixed_price }}.
       </p>
@@ -56,7 +57,7 @@
         <button type="submit" class="btn btn-primary w-100">Submit Payment Proof</button>
       </form>
       <div class="alert alert-info small mt-3 mb-0">
-        <strong>Security Notice:</strong> Your payment amount (&#8377;11) is locked on the server. Every approval is manually verified and audited by the administrator.
+        <strong>Security Notice:</strong> Your payment amount (&#8377;29) is locked on the server. Every approval is manually verified and audited by the administrator.
       </div>
     </div>
   </div>

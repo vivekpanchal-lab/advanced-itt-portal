@@ -1,4 +1,4 @@
-"""Subscription, fixed ₹11 UPI QR payment, private evidence upload, and WhatsApp confirmation routes."""
+"""Subscription, fixed ₹29 UPI QR payment, private evidence upload, and WhatsApp confirmation routes."""
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
@@ -7,6 +7,7 @@ from models import MCQ, PaymentOrder, db
 from services.auth_service import log_user_activity
 from services.payment_service import (
     FIXED_PRICE_INR,
+    ORIGINAL_PRICE_INR,
     build_upi_uri,
     build_whatsapp_confirmation_url,
     generate_order_id,
@@ -30,6 +31,7 @@ def subscription():
     return render_template(
         "payment/subscription.html",
         fixed_price=FIXED_PRICE_INR,
+        original_price=ORIGINAL_PRICE_INR,
         total_mcqs=total_mcqs,
         orders=orders,
     )
@@ -59,7 +61,7 @@ def upi_payment():
         .order_by(PaymentOrder.created_at.desc())
         .first()
     )
-    if not order or request.args.get("new") == "1":
+    if not order or order.amount_inr != FIXED_PRICE_INR or request.args.get("new") == "1":
         order_id = generate_order_id()
         upi_id = current_app.config["UPI_ID"]
         payee_name = current_app.config["UPI_PAYEE_NAME"]
@@ -75,7 +77,7 @@ def upi_payment():
         )
         db.session.add(order)
         db.session.commit()
-        log_user_activity(db, current_user.id, "PAYMENT_ORDER_CREATED", f"Generated UPI order {order.order_id} for ₹11.")
+        log_user_activity(db, current_user.id, "PAYMENT_ORDER_CREATED", f"Generated UPI order {order.order_id} for ₹29.")
 
     if request.method == "POST":
         utr = (request.form.get("utr_reference") or "").strip()[:80]
@@ -120,6 +122,7 @@ def upi_payment():
         qr_data_uri=qr_data_uri,
         whatsapp_url=whatsapp_url,
         fixed_price=FIXED_PRICE_INR,
+        original_price=ORIGINAL_PRICE_INR,
     )
 
 

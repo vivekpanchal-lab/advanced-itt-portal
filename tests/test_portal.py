@@ -103,7 +103,7 @@ def test_price_tampering_rejected_and_manual_approval_unlocks_access(client, app
     r_tamper = client.get("/subscription/pay?amount=1", follow_redirects=True)
     assert b"Tampered amount rejected" in r_tamper.data
 
-    # Legitimate payment page creates ₹11 order
+    # Legitimate payment page creates ₹29 order
     r_pay = client.get("/subscription/pay")
     assert r_pay.status_code == 200
     assert b"panchalvivek1005-1@okaxis" in r_pay.data
@@ -125,7 +125,7 @@ def test_price_tampering_rejected_and_manual_approval_unlocks_access(client, app
         order = PaymentOrder.query.filter_by(user_id=user.id).first()
         assert user.subscription_status == "PAYMENT_PENDING"
         assert order.status == "PAYMENT_PENDING"
-        assert order.amount_inr == 11
+        assert order.amount_inr == 29
         order_pk = order.id
 
     # Student cannot access admin routes

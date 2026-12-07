@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{% if purpose == 'login' %}Verify Login OTP{% else %}Verify Email OTP{% endif %} — Advanced ITT MCQ Portal{% endblock %}
+{% block content %}
+<div class="card-academic p-4 p-lg-5 mx-auto" style="max-width: 460px;">
+  <div class="text-center mb-3">
+    <i class="bi bi-envelope-check-fill display-5 text-primary"></i>
+    <h1 class="h4 fw-bold mt-2 mb-1">{% if purpose == 'login' %}Verify Login OTP{% else %}Verify Your Email{% endif %}</h1>
+    <p class="small text-secondary mb-0">
+      We sent a 6-digit verification code to <strong>{{ pending_email }}</strong>. Enter it below within 10 minutes to {% if purpose == 'login' %}sign in securely{% else %}activate your free account{% endif %}.
+    </p>
+  </div>
+
+  <form method="POST" action="{{ url_for('auth.verify_otp') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="otp_code">6-Digit OTP Code</label>
+      <input
+        type="text"
+        id="otp_code"
+        name="otp_code"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        class="form-control form-control-lg text-center fw-bold"
+        style="letter-spacing: 0.4em;"
+        placeholder="000000"
+        autocomplete="one-time-code"
+        required
+      />
+    </div>
+    <button type="submit" class="btn btn-primary w-100 fw-semibold">
+      {% if purpose == 'login' %}Verify &amp; Log In{% else %}Verify &amp; Create Account{% endif %}
+    </button>
+  </form>
+
+  <div class="d-flex justify-content-between align-items-center mt-3 small">
+    <form method="POST" action="{{ url_for('auth.resend_otp') }}" class="d-inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button type="submit" class="btn btn-link btn-sm p-0 text-decoration-none">Resend OTP</button>
+    </form>
+    <a href="{{ url_for('auth.login' if purpose == 'login' else 'auth.register') }}" class="text-secondary text-decoration-none">Use a different email</a>
+  </div>
+  <div class="small text-secondary text-center mt-3">
+    Didn't see it? Check your Spam / Promotions folder.
+  </div>
+</div>
+{% endblock %}

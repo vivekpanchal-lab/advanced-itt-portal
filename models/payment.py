@@ -15,8 +15,8 @@ class PaymentOrder(db.Model):
     order_id = db.Column(db.String(40), unique=True, nullable=False, index=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
 
-    # Server-locked amount (always ₹11 INR)
-    amount_inr = db.Column(db.Integer, nullable=False, default=11)
+    # Server-locked amount (always ₹29 INR)
+    amount_inr = db.Column(db.Integer, nullable=False, default=29)
     currency = db.Column(db.String(8), nullable=False, default="INR")
     upi_id = db.Column(db.String(120), nullable=False)
     upi_uri = db.Column(db.Text, nullable=False)
