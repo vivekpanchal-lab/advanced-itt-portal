@@ -122,6 +122,12 @@
       });
       const data = await res.json();
 
+      if (res.status === 401 || data.session_expired) {
+        alert(data.message || 'Logged out because your account was signed in on another device.');
+        window.location.href = '/auth/login';
+        return;
+      }
+
       if (res.status === 402 || data.trial_exhausted) {
         if (data.ok) {
           answeredMap[q.id] = data;

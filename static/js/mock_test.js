@@ -32,7 +32,7 @@
   async function persistAnswer(q) {
     if (elSaveStatus) elSaveStatus.textContent = "Saving...";
     try {
-      await fetch(`/mock-test/api/${testId}/save`, {
+      const res = await fetch(`/mock-test/api/${testId}/save`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,6 +44,11 @@
           marked_for_review: q.marked_for_review,
         }),
       });
+      if (res.status === 401) {
+        alert('You were logged out because your account was signed in on another device.');
+        window.location.href = '/auth/login';
+        return;
+      }
       if (elSaveStatus) elSaveStatus.textContent = "Saved";
     } catch (_e) {
       if (elSaveStatus) elSaveStatus.textContent = "Offline - will retry";
